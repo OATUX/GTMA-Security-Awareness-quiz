@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script type='text/javascript' src='https://prod-chat-kimi.tos-cn-beijing.volces.com/_6fm7qvHmz-lj-NQdWepaFFVcK8GZrlPp47a9ovaZ5F6DB5XkgBUuisOHkVfTtLHDSu1xZoU3zp0hGxQzqGBuxJOSXQbFF09zf0lzMEJUPPgREveJr-LousjBCLipt0YyfyqmVpma_fl6Y8xAEv4KBjM99_udnti_FAcxH0sRbG4M_e_5JazoYrw-EhmStQ4AfW29baFMGN4vsebReb6zGwtZvPltHr9nIaf8-8HgmM0yKFfAbWITE9AwbF25yvBzZx1XJkhMxIpEA_I4b25xAe0NTq9MqtZJkwC8DgrZZEZuAtqn6GBOQoTk-uODrtLmxWKfPPItf24K4toJO64rhEu2kwghDXk3Zy8vQikMvkwXwWdMbyyb1PMHDe3X0HgUw6taIo8KnkjvmDUm5HeUcoPfa3VEKZ5StilUCAVvamVxtJz-OjXQH_veTfGFPRHDFiYM174WstwaVfwxtlpray_YDEED2SjAJ_BsIrkVMi1enHbE5e0dGgFV26WX1U66l_3dh7JyxBC3PF0ucQBbtp1nH7rWsCfPYzX3Tn_HxnpFilUXPttCRZvXSHCJsxNX4rQu_-WPBKOBgWAxxY1cUIZIuItFGIIKIWB1XJlYXNlZ1EUA6Mnhr1IYCpB2Z6Pn1Tf1qTaQ3i0XcGq61qe2ZT-z-F_-dubROegRS7Iw86mlaOVzQCTqFkjGCU5VGxHPMvfctgsIcYELmkm5gRFkcz2IMVYG59c4jigu6j_OH-I2LDKodtiCOJCG1ZSNCUBToK_S2rS3TIszxJRlU_OZtMdn1KVfq-bsB-b-UPVovkBRoxl23sMveB1e-37I5pTA90LGHqZLpo-bVQbUtTel3RXU2NGKKvJQoKHo1xW2bf4LPuJJkDqDIAiPo0lnMCCsyX-od3LMfkPQaqHqAFTs6gsyp7hKjW1hD-zSJgUgKOPoWyqBK4bmUacQ64YgeN6kfZDzyRFknakgZifsySkT8CKrSdnqdY9kxlxp8CWjTP6qw1O0MQXInJEuH6kyBl3CPLxfQX3a9AcgFRcJp6GrrCqBPm8rd2vXDb5Sq_qPy74eDMrWnKDGvUU_vX6-zUqSUgdP-4C-bXVqtyJd1g'></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password & Account Security Quiz — GTMA IT Security</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: 'DM Sans', sans-serif; 
+    background: #f4f3ef; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: flex-start; 
+    padding: 2rem 1rem; 
+  }
+  .header { 
+    width: 100%; 
+    max-width: 640px; 
+    margin-bottom: 1.5rem; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+  }
+  .logo { 
+    font-family: 'DM Mono', monospace; 
+    font-size: 13px; 
+    color: #888; 
+    letter-spacing: 0.05em; 
+  }
+  .badge { 
+    font-size: 11px; 
+    background: #1a1a1a; 
+    color: #f4f3ef; 
+    padding: 4px 12px; 
+    border-radius: 99px; 
+    font-family: 'DM Mono', monospace;
+  }
+  .card { 
+    background: #fff; 
+    border-radius: 20px; 
+    padding: 2rem; 
+    width: 100%; 
+    max-width: 640px; 
+    border: 1px solid #e8e6e0; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .progress-track { 
+    height: 4px; 
+    background: #e8e6e0; 
+    border-radius: 99px; 
+    margin-bottom: 2rem; 
+    overflow: hidden;
+  }
+  .progress-fill { 
+    height: 4px; 
+    background: #1a1a1a; 
+    border-radius: 99px; 
+    transition: width 0.6s cubic-bezier(.4,0,.2,1); 
+  }
+  .q-meta { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    margin-bottom: 1rem; 
+  }
+  .q-count { 
+    font-size: 12px; 
+    color: #aaa; 
+    font-family: 'DM Mono', monospace; 
+  }
+  .q-tag { 
+    font-size: 11px; 
+    background: #f4f3ef; 
+    color: #666; 
+    padding: 3px 10px; 
+    border-radius: 99px; 
+    font-family: 'DM Mono', monospace;
+  }
+  .q-text { 
+    font-size: 18px; 
+    font-weight: 500; 
+    color: #1a1a1a; 
+    line-height: 1.5; 
+    margin-bottom: 1.5rem; 
+  }
+  .options { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+  }
+  .opt { 
+    background: #fafaf8; 
+    border: 1.5px solid #e8e6e0; 
+    border-radius: 12px; 
+    padding: 14px 18px; 
+    font-size: 14px; 
+    color: #333; 
+    text-align: left; 
+    cursor: pointer; 
+    transition: all 0.2s ease; 
+    font-family: 'DM Sans', sans-serif; 
+    line-height: 1.5; 
+    position: relative;
+    overflow: hidden;
+  }
+  .opt:hover:not(:disabled) { 
+    background: #f0efe9; 
+    border-color: #ccc; 
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .opt:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .opt.correct { 
+    background: #edf7ed; 
+    border-color: #4caf50; 
+    color: #1b5e20; 
+  }
+  .opt.wrong { 
+    background: #fdecea; 
+    border-color: #e57373; 
+    color: #7f0000; 
+  }
+  .opt.reveal { 
+    background: #edf7ed; 
+    border-color: #4caf50; 
+    color: #1b5e20; 
+    opacity: 0.7; 
+  }
+  .feedback { 
+    margin-top: 1rem; 
+    padding: 14px 18px; 
+    border-radius: 12px; 
+    font-size: 13px; 
+    line-height: 1.7; 
+    display: none; 
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback.show { 
+    display: block; 
+  }
+  .feedback.correct { 
+    background: #edf7ed; 
+    border: 1.5px solid #4caf50; 
+    color: #1b5e20; 
+  }
+  .feedback.wrong { 
+    background: #fdecea; 
+    border: 1.5px solid #e57373; 
+    color: #7f0000; 
+  }
+  .nav { 
+    display: flex; 
+    justify-content: flex-end; 
+    margin-top: 1.25rem; 
+  }
+  .next-btn { 
+    background: #1a1a1a; 
+    color: #f4f3ef; 
+    border: none; 
+    border-radius: 10px; 
+    padding: 12px 24px; 
+    font-size: 14px; 
+    font-family: 'DM Sans', sans-serif; 
+    cursor: pointer; 
+    display: none; 
+    transition: all 0.2s ease; 
+    font-weight: 500;
+  }
+  .next-btn:hover { 
+    opacity: 0.85; 
+    transform: translateY(-1px);
+  }
+  .score-wrap { 
+    text-align: center; 
+    padding: 1rem 0; 
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .score-circle { 
+    width: 120px; 
+    height: 120px; 
+    border-radius: 50%; 
+    background: #1a1a1a; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    margin: 0 auto 1.5rem; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .score-num { 
+    font-size: 36px; 
+    font-weight: 600; 
+    color: #fff; 
+    line-height: 1; 
+  }
+  .score-total { 
+    font-size: 13px; 
+    color: #aaa; 
+  }
+  .score-title { 
+    font-size: 22px; 
+    font-weight: 600; 
+    color: #1a1a1a; 
+    margin-bottom: 10px; 
+  }
+  .score-msg { 
+    font-size: 14px; 
+    color: #666; 
+    line-height: 1.7; 
+    max-width: 420px; 
+    margin: 0 auto 1.5rem; 
+  }
+  .restart { 
+    background: #f4f3ef; 
+    border: 1.5px solid #e8e6e0; 
+    border-radius: 10px; 
+    padding: 12px 28px; 
+    font-size: 14px; 
+    font-family: 'DM Sans', sans-serif; 
+    cursor: pointer; 
+    color: #1a1a1a; 
+    transition: all 0.2s ease; 
+    font-weight: 500;
+  }
+  .restart:hover { 
+    background: #e8e6e0; 
+    transform: translateY(-1px);
+  }
+  .footer { 
+    margin-top: 1.5rem; 
+    font-size: 12px; 
+    color: #bbb; 
+    text-align: center; 
+    font-family: 'DM Mono', monospace; 
+  }
+  .intro-screen {
+    text-align: center;
+    padding: 1rem 0 0.5rem;
+    animation: fadeIn 0.5s ease;
+  }
+  .intro-icon {
+    width: 64px;
+    height: 64px;
+    background: #1a1a1a;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 28px;
+  }
+  .intro-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+  .intro-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0 auto 1.5rem;
+  }
+  .start-btn {
+    background: #1a1a1a;
+    color: #f4f3ef;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+  .start-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="logo">GTMA // IT Security</span>
+  <span class="badge">Awareness Training</span>
+</div>
+<div class="card">
+  <div class="progress-track"><div class="progress-fill" id="prog"></div></div>
+  <div id="quiz-area"></div>
+</div>
+<div class="footer">Global Talent Manager Africa — Internal Use Only</div>
+
+<script>
+const questions = [
+  { 
+    q: "Which of the following is the strongest password strategy?", 
+    options: [
+      "Using a memorable word with numbers at the end (e.g., Password123)",
+      "A 16-character passphrase of random words with separators (e.g., correct-horse-battery-staple)",
+      "Your pet's name combined with your birth year",
+      "The same complex password for all your accounts"
+    ], 
+    correct: 1, 
+    tag: "Password Strength", 
+    feedback: "Passphrases of 4-5 random words with separators are far stronger than complex but short passwords. They're easy to remember yet mathematically impossible for attackers to brute-force. Length beats complexity every time." 
+  },
+  { 
+    q: "What does MFA (Multi-Factor Authentication) actually protect against?", 
+    options: [
+      "It makes your internet connection faster",
+      "It prevents phishing emails from reaching your inbox",
+      "It stops attackers even if they know your password",
+      "It encrypts all your files automatically"
+    ], 
+    correct: 2, 
+    tag: "MFA Basics", 
+    feedback: "MFA adds a second verification step — usually a code from your phone or a hardware key. Even if an attacker steals or guesses your password, they cannot access your account without that second factor. It is the single most effective security control you can enable." 
+  },
+  { 
+    q: "You receive a text message with a 6-digit code you didn't request. What should you do?", 
+    options: [
+      "Reply STOP to the message",
+      "Ignore it and check if someone is trying to access your accounts",
+      "Forward the code to IT for verification",
+      "Enter the code on the website that requested it"
+    ], 
+    correct: 1, 
+    tag: "Social Engineering", 
+    feedback: "Unexpected MFA codes mean someone is actively trying to break into your account. Never share codes with anyone — IT will never ask for them. Change your password immediately and review your account's active sessions." 
+  },
+  { 
+    q: "Which MFA method is considered the least secure and should be avoided if possible?", 
+    options: [
+      "Hardware security keys (YubiKey)",
+      "Authenticator apps (Google Authenticator, Authy)",
+      "SMS text messages",
+      "Biometric fingerprint scan"
+    ], 
+    correct: 2, 
+    tag: "MFA Methods", 
+    feedback: "SMS-based MFA is vulnerable to SIM-swapping attacks, where attackers trick your phone carrier into transferring your number to their device. Authenticator apps and hardware keys are far more secure because they don't rely on your phone number." 
+  },
+  { 
+    q: "What is 'credential stuffing'?", 
+    options: [
+      "Filling out login forms with auto-complete",
+      "Using leaked passwords from one breach to break into other accounts",
+      "Creating fake credentials for testing purposes",
+      "Storing passwords in a text file on your desktop"
+    ], 
+    correct: 1, 
+    tag: "Attack Types", 
+    feedback: "Credential stuffing is when attackers take usernames and passwords leaked from one data breach and automatically try them on thousands of other websites. If you reuse passwords, one compromised site compromises everything. This is why every account needs a unique password." 
+  },
+  { 
+    q: "Your password manager's master password should be:", 
+    options: [
+      "Short but complex with symbols and numbers",
+      "A long, memorable passphrase that you never reuse anywhere else",
+      "The same as your work email password for convenience",
+      "Written on a sticky note under your keyboard"
+    ], 
+    correct: 1, 
+    tag: "Password Managers", 
+    feedback: "Your master password is the key to your entire digital vault. It should be a long passphrase (20+ characters) that you never use anywhere else. Memorize it. Never write it down digitally. This one password protects everything else." 
+  },
+  { 
+    q: "A website shows a padlock icon (HTTPS) in the address bar. This guarantees:", 
+    options: [
+      "The website is legitimate and safe to enter passwords",
+      "Your connection is encrypted, but the site itself could still be malicious",
+      "The site is government-approved",
+      "The site cannot be hacked"
+    ], 
+    correct: 1, 
+    tag: "HTTPS Myth", 
+    feedback: "HTTPS only encrypts the connection between you and the website — it does NOT verify that the site is legitimate. Phishing sites frequently use HTTPS and display padlocks. Always verify the domain name carefully before entering credentials." 
+  },
+  { 
+    q: "You discover your email appeared in a data breach on haveibeenpwned.com. Your first action should be:", 
+    options: [
+      "Delete your email account and create a new one",
+      "Change the password for that breached service AND any other accounts sharing that password",
+      "Wait to see if anything bad happens before acting",
+      "Email the breach notification to your colleagues as a warning"
+    ], 
+    correct: 1, 
+    tag: "Breach Response", 
+    feedback: "Speed matters. Change the password on the breached service immediately. Then, critically, change that same password on EVERY other account where you reused it. Enable MFA everywhere. Monitor for suspicious login alerts over the following weeks." 
+  }
+];
+
+let current = 0, score = 0, answered = false, started = false;
+
+function showIntro() {
+  document.getElementById('prog').style.width = '0%';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="intro-screen">
+      <div class="intro-icon">🔐</div>
+      <div class="intro-title">Password & Account Security</div>
+      <div class="intro-desc">8 questions to test your knowledge of password hygiene, MFA, password managers, and breach response. No pressure — but your digital security depends on getting this right.</div>
+      <button class="start-btn" onclick="startQuiz()">Start Quiz →</button>
+    </div>`;
+}
+
+function startQuiz() {
+  started = true;
+  render();
+}
+
+function render() {
+  if (!started) { showIntro(); return; }
+  if (current >= questions.length) { showScore(); return; }
+  const q = questions[current];
+  document.getElementById('prog').style.width = ((current / questions.length) * 100) + '%';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="q-meta"><span class="q-count">${current + 1} / ${questions.length}</span><span class="q-tag">${q.tag}</span></div>
+    <div class="q-text">${q.q}</div>
+    <div class="options" id="opts">${q.options.map((o,i) => `<button class="opt" onclick="answer(${i})">${o}</button>`).join('')}</div>
+    <div class="feedback" id="fb"></div>
+    <div class="nav"><button class="next-btn" id="nxt" onclick="next()">${current === questions.length - 1 ? 'See my results' : 'Next question'} →</button></div>`;
+  answered = false;
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  if (i === q.correct) { 
+    document.querySelectorAll('.opt')[i].classList.add('correct'); 
+    score++; 
+    showFeedback(true, q.feedback); 
+  }
+  else { 
+    document.querySelectorAll('.opt')[i].classList.add('wrong'); 
+    document.querySelectorAll('.opt')[q.correct].classList.add('reveal'); 
+    showFeedback(false, q.feedback); 
+  }
+  document.getElementById('nxt').style.display = 'block';
+}
+
+function showFeedback(ok, text) {
+  const fb = document.getElementById('fb');
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  fb.innerHTML = (ok ? '✓ Correct — ' : '✗ Incorrect — ') + text;
+}
+
+function next() { current++; render(); }
+
+function showScore() {
+  document.getElementById('prog').style.width = '100%';
+  const pct = Math.round((score / questions.length) * 100);
+  let title, msg;
+  if (pct === 100) { 
+    title = "Perfect score!"; 
+    msg = "Outstanding. You understand password security at an expert level. Consider mentoring colleagues who scored lower."; 
+  }
+  else if (pct >= 75) { 
+    title = "Strong awareness"; 
+    msg = "You have solid security instincts. Review the questions you missed — small gaps can lead to big breaches."; 
+  }
+  else if (pct >= 50) { 
+    title = "Needs improvement"; 
+    msg = "Password attacks are relentless. Revisit the feedback, enable MFA today, and consider a password manager. Then retake this quiz."; 
+  }
+  else { 
+    title = "Critical gap identified"; 
+    msg = "Your current habits put you and GTMA at serious risk. Read every explanation carefully, implement the 5-minute audit from the memo, and retake this quiz before handling sensitive work."; 
+  }
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="score-wrap">
+      <div class="score-circle"><div class="score-num">${score}</div><div class="score-total">out of ${questions.length}</div></div>
+      <div class="score-title">${title}</div>
+      <div class="score-msg">${msg}</div>
+      <button class="restart" onclick="restart()">Retake quiz</button>
+    </div>`;
+}
+
+function restart() { current = 0; score = 0; started = false; showIntro(); }
+showIntro();
+</script>
+</body>
+</html>
